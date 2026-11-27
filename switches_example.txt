@@ -1,0 +1,4 @@
+# ICX switches - one IP or hostname per line. Lines starting with # are ignored.
+10.10.1.11
+10.10.1.12
+# core-sw-01.example.local

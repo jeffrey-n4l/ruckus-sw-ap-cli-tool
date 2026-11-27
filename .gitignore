@@ -1,0 +1,18 @@
+# Your real device lists and run results - never commit these
+*.txt
+!requirements.txt
+!switches_example.txt
+!aps_example.txt
+output/
+Ruckus CLI Runner Output/
+
+# Python / build
+__pycache__/
+*.pyc
+.venv/
+venv/
+build/
+dist/
+
+# macOS
+.DS_Store
