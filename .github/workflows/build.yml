@@ -1,15 +1,20 @@
 name: Build apps
 
-# Builds the macOS app and Windows exe on every push to main (downloadable from the
-# run's "Artifacts"), and publishes them as a GitHub Release when you push a tag like v1.0.0.
+# This repo is private. Pushing a tag like v1.0.1 builds the macOS app and Windows exe
+# and publishes them as a Release on the PUBLIC downloads repo, which never holds source code.
+# "Run workflow" (manual) builds without releasing; get the zips from the run's Artifacts.
+# Requires the RELEASES_TOKEN secret: a fine-grained token with Contents read/write on the
+# public repo only.
 on:
   push:
-    branches: [main]
     tags: ["v*"]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+env:
+  PUBLIC_REPO: jeffrey-n4l/ruckus-cli-runner
 
 jobs:
   build:
@@ -54,6 +59,15 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Check the release token is set
+        env:
+          RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          if [ -z "$RELEASES_TOKEN" ]; then
+            echo "::error::Add the RELEASES_TOKEN secret (see README) so builds can publish to $PUBLIC_REPO"
+            exit 1
+          fi
+
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
@@ -61,5 +75,10 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
+          repository: ${{ env.PUBLIC_REPO }}
+          token: ${{ secrets.RELEASES_TOKEN }}
+          tag_name: ${{ github.ref_name }}
+          target_commitish: main
+          name: Ruckus CLI Runner ${{ github.ref_name }}
+          body: Download the zip for your platform below. See the README for first-launch steps.
           files: artifacts/*.zip
-          generate_release_notes: true

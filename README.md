@@ -8,7 +8,9 @@ your Mac --SSH--> jumphost shell --types "ssh user@device"--> switch / AP CLI
 
 ## Download the app (no Python needed)
 
-Get the latest build from the [Releases](../../releases) page:
+Get the latest build from the public downloads repo: **[jeffrey-n4l/ruckus-cli-runner → Releases](https://github.com/jeffrey-n4l/ruckus-cli-runner/releases/latest)**.
+
+This repo (source code) is private. The public repo holds only a README and the app downloads.
 
 - **macOS (Apple Silicon):** `Ruckus-CLI-Runner-macOS-AppleSilicon.zip`. Unzip it and drag **Ruckus CLI Runner.app** to Applications.
 - **Windows:** `Ruckus-CLI-Runner-Windows.zip`. Unzip it and run **Ruckus CLI Runner.exe**. It's a single portable file, so no install is needed.
@@ -92,10 +94,14 @@ python3 build.py
 
 The output goes to `dist/`: a `.app` on macOS, or a single `.exe` on Windows. Build on each OS for that OS.
 
-GitHub Actions (`.github/workflows/build.yml`) builds both on every push to `main`; download them from the run's **Artifacts**. Pushing a tag like `v1.0.1` publishes them as a Release:
+GitHub Actions (`.github/workflows/build.yml`) builds both apps whenever you push a tag like `v1.0.1`, and publishes them as a Release on the public repo `jeffrey-n4l/ruckus-cli-runner`:
 
 ```bash
 git tag v1.0.1 && git push origin v1.0.1
 ```
+
+To build without releasing, use **Actions → Build apps → Run workflow** and download the zips from that run's **Artifacts**.
+
+Publishing needs the **`RELEASES_TOKEN`** secret in this repo. It's a fine-grained personal access token limited to the public repo, with **Contents: Read and write** permission. Builds run in this private repo, so they use your account's GitHub Actions minutes, and macOS minutes count 10×.
 
 **Security note**: the default SSH options skip host-key checking from the jumphost to the devices. This avoids prompts when an AP or switch is replaced. Remove `StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null` if you want strict checking.
