@@ -3,6 +3,7 @@
 !requirements.txt
 !switches_example.txt
 !aps_example.txt
+devices/
 output/
 Ruckus CLI Runner Output/
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Double-click to start the Ruckus CLI Runner GUI.
-# Keep this file in the same folder as ruckus_cli_runner.py.
+# Keep this file in the project folder (next to src/ and requirements.txt).
 
 cd "$(dirname "$0")" || exit 1
 
@@ -40,7 +40,7 @@ if ! "$PY" -c 'import paramiko, openpyxl' 2>/dev/null; then
 fi
 
 echo "Starting Ruckus CLI Runner ($PY) - this window can stay in the background."
-"$PY" ruckus_cli_runner.py
+"$PY" src/ruckus_cli_runner.py
 status=$?
 
 if [ $status -ne 0 ]; then

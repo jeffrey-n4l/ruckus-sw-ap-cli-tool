@@ -6,6 +6,17 @@ GUI tool that runs CLI commands on **Ruckus ICX switches** or **SmartZone-manage
 your Mac --SSH--> jumphost shell --types "ssh user@device"--> switch / AP CLI
 ```
 
+## Project layout
+
+```
+src/ruckus_cli_runner.py     the app
+examples/                    sample device lists
+devices/                     your real device lists (local only, ignored by git)
+output/                      run results (local only, ignored by git)
+Ruckus CLI Runner.command    double-click launcher for macOS
+requirements.txt             Python packages
+```
+
 ## Setup (once)
 
 You need Python 3.10 or newer with Tk. The python.org installer includes Tk. With Homebrew Python, run `brew install python-tk`.
@@ -24,14 +35,14 @@ Or download the code as a zip from the green **Code** button on GitHub.
 
 ## Run
 
-- **macOS:** double-click `Ruckus CLI Runner.command`, or run `python3 ruckus_cli_runner.py`.
-- **Windows:** run `py -m pip install -r requirements.txt` once, then `py ruckus_cli_runner.py`.
+- **macOS:** double-click `Ruckus CLI Runner.command`, or run `python3 src/ruckus_cli_runner.py`.
+- **Windows:** run `py -m pip install -r requirements.txt` once, then `py src/ruckus_cli_runner.py`.
 
 ## Using it
 
 1. Choose **ICX switches** or **SmartZone APs**. You can change this at the top of the window later.
 2. Enter the jumphost and device credentials. Passwords are never saved. Hosts, usernames, file paths and commands are remembered in `~/.ruckus_cli_runner.json`.
-3. Pick a device list. This is a plain text file with one IP or hostname per line, and `#` starts a comment. See the `*_example.txt` files.
+3. Pick a device list. This is a plain text file with one IP or hostname per line, and `#` starts a comment. See the files in `examples/`. Keep your real lists in `devices/`, which git ignores.
 4. Enter commands, one per line, then click **Run**. You'll get a confirmation dialog, and a reload also asks you to type `RELOAD`.
 
 ## What happens on each device
