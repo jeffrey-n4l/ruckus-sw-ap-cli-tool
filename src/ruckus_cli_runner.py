@@ -65,6 +65,8 @@ except ImportError:  # falls back to CSV only
 APP_NAME = "Ruckus CLI Runner"
 SWITCH, AP = "switch", "ap"
 KIND_LABEL = {SWITCH: "ICX switches", AP: "SmartZone APs"}
+MONO_FONT = ("Menlo" if sys.platform == "darwin"
+             else "Consolas" if sys.platform.startswith("win") else "DejaVu Sans Mono")
 
 SETTINGS_FILE = Path.home() / ".ruckus_cli_runner.json"   # never holds passwords
 DEFAULT_OUTPUT_DIR = Path.home() / "Documents" / "Ruckus CLI Runner Output"
@@ -1184,13 +1186,13 @@ class App:
 
         log_frame = ttk.LabelFrame(pane, text="Log", padding=4)
         self.log_txt = scrolledtext.ScrolledText(log_frame, height=8, wrap="word",
-                                                 font=("Menlo", 11), state="disabled")
+                                                 font=(MONO_FONT, 11), state="disabled")
         self.log_txt.pack(fill="both", expand=True)
         pane.add(log_frame, weight=1)
 
     def _text(self, parent, initial: str):
         t = scrolledtext.ScrolledText(parent, height=9, width=40, wrap="none", undo=True,
-                                      font=("Menlo", 12))
+                                      font=(MONO_FONT, 12))
         t.insert("1.0", initial)
         return t
 

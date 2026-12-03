@@ -14,6 +14,7 @@ examples/                    sample device lists
 devices/                     your real device lists (local only, ignored by git)
 output/                      run results (local only, ignored by git)
 Ruckus CLI Runner.command    double-click launcher for macOS
+Ruckus CLI Runner.bat        double-click launcher for Windows
 requirements.txt             Python packages
 ```
 
@@ -36,7 +37,11 @@ Or download the code as a zip from the green **Code** button on GitHub.
 ## Run
 
 - **macOS:** double-click `Ruckus CLI Runner.command`, or run `python3 src/ruckus_cli_runner.py`.
-- **Windows:** run `py -m pip install -r requirements.txt` once, then `py src/ruckus_cli_runner.py`.
+- **Windows:** double-click `Ruckus CLI Runner.bat`, or run `py src\ruckus_cli_runner.py`.
+
+Both launchers find Python, install the two required packages the first time, and start the app. Keep the launcher window open while you use the app; closing it closes the app.
+
+On Windows, install Python from python.org and tick **Add python.exe to PATH**. If your company blocks Python or `pip` downloads, ask IT to allow them.
 
 ## Using it
 
